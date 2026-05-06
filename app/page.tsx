@@ -1,5 +1,9 @@
+'use client';
+
+import { useState } from 'react';
 import { MapPin, Bed, Bath, Square, ArrowRight, CheckCircle2, Building, Shield, Zap, Mail } from 'lucide-react';
 import Image from 'next/image';
+import { motion, AnimatePresence } from 'motion/react';
 
 const PROPERTIES = [
   {
@@ -53,26 +57,92 @@ const SERVICES = [
 ];
 
 export default function Home() {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
   return (
     <div className="min-h-screen bg-white">
       {/* Navigation */}
-      <nav className="fixed w-full z-50 bg-slate-950/60 backdrop-blur-2xl border-b border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.1)]">
-        <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_0_15px_rgba(168,85,247,0.5)]">
-              <span className="text-white font-bold text-xl drop-shadow-md">L</span>
+      <nav className="fixed w-full z-50 top-0 pt-6 px-6 pointer-events-none">
+        <div className={`max-w-5xl mx-auto bg-slate-900/50 backdrop-blur-2xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.1)] rounded-full h-16 flex items-center justify-between px-6 transition-all duration-300 pointer-events-auto relative z-50 ${isMobileMenuOpen ? 'bg-slate-900/80 border-white/20' : ''}`}>
+          <div className="flex items-center gap-3 group cursor-pointer relative z-50">
+            <div className="w-9 h-9 rounded-full bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_0_15px_rgba(168,85,247,0.5)] group-hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.6),0_0_25px_rgba(168,85,247,0.8)] group-hover:scale-105 transition-all duration-300">
+              <span className="text-white font-bold text-lg drop-shadow-md">L</span>
             </div>
             <span className="font-bold text-xl tracking-tight text-white drop-shadow-sm">Lumina</span>
           </div>
+          
           <div className="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-300">
-            <a href="#properties" className="hover:text-white transition-colors">Properties</a>
-            <a href="#services" className="hover:text-white transition-colors">Services</a>
-            <a href="#contact" className="hover:text-white transition-colors">Contact</a>
+            <a href="#properties" className="hover:text-white hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.5)] transition-all">Properties</a>
+            <a href="#services" className="hover:text-white hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.5)] transition-all">Services</a>
+            <a href="#contact" className="hover:text-white hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.5)] transition-all">Contact</a>
           </div>
-          <a href="/dashboard" className="bg-white/10 backdrop-blur-md border border-white/20 hover:bg-white/20 text-white px-6 py-2.5 rounded-full text-sm font-semibold transition-all shadow-[0_4px_15px_rgba(0,0,0,0.2)]">
-            Sign In
-          </a>
+          
+          <div className="flex items-center gap-4">
+            <a href="/login" className="hidden sm:block text-sm font-semibold text-slate-300 hover:text-white transition-colors">
+              Log in
+            </a>
+            <a href="/dashboard" className="hidden sm:flex relative group overflow-hidden bg-white/10 backdrop-blur-md border border-white/20 hover:border-white/30 text-white px-6 py-2 rounded-full text-sm font-bold transition-all shadow-[0_4px_15px_rgba(0,0,0,0.2)]">
+              <div className="absolute inset-0 bg-gradient-to-r from-indigo-500/40 to-purple-500/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              <span className="relative z-10 flex items-center gap-2">
+                Dashboard <ArrowRight className="w-3.5 h-3.5 opacity-70 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
+              </span>
+            </a>
+            
+            {/* Mobile Menu Toggle */}
+            <button 
+              className="sm:hidden relative z-50 w-10 h-10 flex items-center justify-center text-white focus:outline-none ml-2"
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            >
+              <span className="sr-only">Toggle menu</span>
+              <div className="w-6 h-5 flex flex-col justify-between items-end overflow-hidden">
+                 <span className={`block h-[2px] bg-white rounded-full transition-all duration-300 ease-out origin-right ${isMobileMenuOpen ? 'w-6 -translate-x-[2px] -translate-y-[1px] -rotate-45' : 'w-6'}`} />
+                 <span className={`block h-[2px] bg-white rounded-full transition-all duration-300 ease-out ${isMobileMenuOpen ? 'opacity-0 translate-x-4' : 'w-5 opacity-100'}`} />
+                 <span className={`block h-[2px] bg-white rounded-full transition-all duration-300 ease-out origin-right ${isMobileMenuOpen ? 'w-6 -translate-x-[2px] translate-y-[1px] rotate-45' : 'w-4'}`} />
+              </div>
+            </button>
+          </div>
         </div>
+
+        {/* Mobile Menu Overlay */}
+        <AnimatePresence>
+          {isMobileMenuOpen && (
+            <motion.div 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.3 }}
+              className="absolute top-0 left-0 w-full h-[100dvh] bg-slate-950/95 backdrop-blur-3xl pointer-events-auto flex flex-col pt-32 px-6 pb-8 z-40 overflow-hidden"
+            >
+              <div className="absolute inset-0 z-0 opacity-40 mix-blend-screen pointer-events-none">
+                <div className="absolute top-[-10%] right-[-10%] w-[50vw] h-[50vw] rounded-full bg-gradient-to-bl from-indigo-500 via-purple-500 to-pink-500 blur-[100px]" />
+                <div className="absolute bottom-[-10%] left-[-10%] w-[60vw] h-[60vw] rounded-full bg-gradient-to-tr from-cyan-500 via-blue-500 to-indigo-500 blur-[120px]" />
+              </div>
+              
+              <motion.div 
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.1, duration: 0.4 }}
+                className="flex flex-col gap-8 relative z-10 text-center items-center mt-10"
+              >
+                <a href="#properties" onClick={() => setIsMobileMenuOpen(false)} className="text-4xl font-bold text-white hover:text-transparent hover:bg-clip-text hover:bg-gradient-to-r hover:from-cyan-300 hover:to-indigo-400 transition-all">Properties</a>
+                <a href="#services" onClick={() => setIsMobileMenuOpen(false)} className="text-4xl font-bold text-white hover:text-transparent hover:bg-clip-text hover:bg-gradient-to-r hover:from-indigo-400 hover:to-purple-400 transition-all">Services</a>
+                <a href="#contact" onClick={() => setIsMobileMenuOpen(false)} className="text-4xl font-bold text-white hover:text-transparent hover:bg-clip-text hover:bg-gradient-to-r hover:from-purple-400 hover:to-pink-400 transition-all">Contact</a>
+                
+                <div className="w-16 h-px bg-white/10 my-4" />
+                
+                <a href="/login" onClick={() => setIsMobileMenuOpen(false)} className="text-xl font-semibold text-slate-300 hover:text-white transition-colors">
+                  Log in
+                </a>
+                <a href="/dashboard" onClick={() => setIsMobileMenuOpen(false)} className="mt-4 relative group overflow-hidden bg-white/10 backdrop-blur-md border border-white/20 hover:border-white/30 text-white px-10 py-4 rounded-full text-lg font-bold transition-all shadow-[0_4px_15px_rgba(0,0,0,0.2)]">
+                  <div className="absolute inset-0 bg-gradient-to-r from-indigo-500 to-purple-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  <span className="relative z-10 flex items-center justify-center gap-2">
+                    Open Dashboard <ArrowRight className="w-5 h-5 opacity-70 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
+                  </span>
+                </a>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </nav>
 
       {/* Hero Section */}
