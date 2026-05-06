@@ -9,8 +9,8 @@ const PROPERTIES = [
   {
     id: 1,
     title: 'Modern Minimalist Villa',
-    price: '$1,250,000',
-    location: 'Beverly Hills, CA',
+    price: '₹12.5 Cr',
+    location: 'Bandra West, Mumbai',
     beds: 4,
     baths: 3,
     sqft: '3,200',
@@ -19,8 +19,8 @@ const PROPERTIES = [
   {
     id: 2,
     title: 'Skyline Penthouse Suite',
-    price: '$890,000',
-    location: 'Downtown Manhattan, NY',
+    price: '₹8.9 Cr',
+    location: 'UB City, Bengaluru',
     beds: 2,
     baths: 2,
     sqft: '1,800',
@@ -29,8 +29,8 @@ const PROPERTIES = [
   {
     id: 3,
     title: 'Lakeside Retreat Home',
-    price: '$640,000',
-    location: 'Lake Tahoe, NV',
+    price: '₹6.4 Cr',
+    location: 'Lonavala, Maharashtra',
     beds: 3,
     baths: 2.5,
     sqft: '2,400',
@@ -65,29 +65,20 @@ export default function Home() {
       <nav className="fixed w-full z-50 top-0 pt-6 px-6 pointer-events-none">
         <div className={`max-w-5xl mx-auto bg-slate-900/50 backdrop-blur-2xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.1)] rounded-full h-16 flex items-center justify-between px-6 transition-all duration-300 pointer-events-auto relative z-50 ${isMobileMenuOpen ? 'bg-slate-900/80 border-white/20' : ''}`}>
           <div className="flex items-center gap-3 group cursor-pointer relative z-50">
-            <div className="w-9 h-9 rounded-full bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_0_15px_rgba(168,85,247,0.5)] group-hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.6),0_0_25px_rgba(168,85,247,0.8)] group-hover:scale-105 transition-all duration-300">
-              <span className="text-white font-bold text-lg drop-shadow-md">L</span>
+            <div className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_0_15px_rgba(168,85,247,0.5)] group-hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.6),0_0_25px_rgba(168,85,247,0.8)] group-hover:scale-105 transition-all duration-300 overflow-hidden relative">
+              <Image src="https://i.ibb.co/pBGTqHnc/file-00000000429871fa92436cd7eab38f9c.png" alt="Lumina Estate Logo" fill className="object-cover" />
             </div>
-            <span className="font-bold text-xl tracking-tight text-white drop-shadow-sm">Lumina</span>
+            <span className="font-bold text-xl tracking-tight text-white drop-shadow-sm">Lumina Estate</span>
           </div>
           
           <div className="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-300">
+            <a href="#" className="hover:text-white hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.5)] transition-all">Home</a>
             <a href="#properties" className="hover:text-white hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.5)] transition-all">Properties</a>
             <a href="#services" className="hover:text-white hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.5)] transition-all">Services</a>
             <a href="#contact" className="hover:text-white hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.5)] transition-all">Contact</a>
           </div>
           
           <div className="flex items-center gap-4">
-            <a href="/login" className="hidden sm:block text-sm font-semibold text-slate-300 hover:text-white transition-colors">
-              Log in
-            </a>
-            <a href="/dashboard" className="hidden sm:flex relative group overflow-hidden bg-white/10 backdrop-blur-md border border-white/20 hover:border-white/30 text-white px-6 py-2 rounded-full text-sm font-bold transition-all shadow-[0_4px_15px_rgba(0,0,0,0.2)]">
-              <div className="absolute inset-0 bg-gradient-to-r from-indigo-500/40 to-purple-500/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              <span className="relative z-10 flex items-center gap-2">
-                Dashboard <ArrowRight className="w-3.5 h-3.5 opacity-70 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
-              </span>
-            </a>
-            
             {/* Mobile Menu Toggle */}
             <button 
               className="sm:hidden relative z-50 w-10 h-10 flex items-center justify-center text-white focus:outline-none ml-2"
@@ -124,21 +115,10 @@ export default function Home() {
                 transition={{ delay: 0.1, duration: 0.4 }}
                 className="flex flex-col gap-8 relative z-10 text-center items-center mt-10"
               >
+                <a href="#" onClick={() => setIsMobileMenuOpen(false)} className="text-4xl font-bold text-white hover:text-transparent hover:bg-clip-text hover:bg-gradient-to-r hover:from-teal-300 hover:to-cyan-400 transition-all">Home</a>
                 <a href="#properties" onClick={() => setIsMobileMenuOpen(false)} className="text-4xl font-bold text-white hover:text-transparent hover:bg-clip-text hover:bg-gradient-to-r hover:from-cyan-300 hover:to-indigo-400 transition-all">Properties</a>
                 <a href="#services" onClick={() => setIsMobileMenuOpen(false)} className="text-4xl font-bold text-white hover:text-transparent hover:bg-clip-text hover:bg-gradient-to-r hover:from-indigo-400 hover:to-purple-400 transition-all">Services</a>
                 <a href="#contact" onClick={() => setIsMobileMenuOpen(false)} className="text-4xl font-bold text-white hover:text-transparent hover:bg-clip-text hover:bg-gradient-to-r hover:from-purple-400 hover:to-pink-400 transition-all">Contact</a>
-                
-                <div className="w-16 h-px bg-white/10 my-4" />
-                
-                <a href="/login" onClick={() => setIsMobileMenuOpen(false)} className="text-xl font-semibold text-slate-300 hover:text-white transition-colors">
-                  Log in
-                </a>
-                <a href="/dashboard" onClick={() => setIsMobileMenuOpen(false)} className="mt-4 relative group overflow-hidden bg-white/10 backdrop-blur-md border border-white/20 hover:border-white/30 text-white px-10 py-4 rounded-full text-lg font-bold transition-all shadow-[0_4px_15px_rgba(0,0,0,0.2)]">
-                  <div className="absolute inset-0 bg-gradient-to-r from-indigo-500 to-purple-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                  <span className="relative z-10 flex items-center justify-center gap-2">
-                    Open Dashboard <ArrowRight className="w-5 h-5 opacity-70 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
-                  </span>
-                </a>
               </motion.div>
             </motion.div>
           )}
@@ -254,16 +234,16 @@ export default function Home() {
         
         <div className="max-w-4xl mx-auto px-6 relative z-10 text-center">
           <h2 className="text-4xl md:text-6xl font-bold tracking-tight mb-6 drop-shadow-2xl">Ready to transform your real estate business?</h2>
-          <p className="text-slate-300 text-lg md:text-xl mb-12 max-w-2xl mx-auto drop-shadow-md">Get in touch with our team to schedule a custom demo and see how Lumina can accelerate your growth.</p>
+          <p className="text-slate-300 text-lg md:text-xl mb-12 max-w-2xl mx-auto drop-shadow-md">Get in touch with our team to schedule a custom demo and see how Lumina Estate can accelerate your growth.</p>
           <form className="bg-white/10 border border-white/20 p-8 md:p-10 rounded-[2.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.2)] max-w-md mx-auto backdrop-blur-2xl">
             <div className="space-y-5 text-left">
               <div>
                 <label className="block text-sm font-semibold text-slate-200 mb-2">Full Name</label>
-                <input type="text" className="w-full bg-black/20 border border-white/10 rounded-2xl px-5 py-3.5 text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:bg-black/30 transition-all shadow-inner" placeholder="John Doe" />
+                <input type="text" className="w-full bg-black/20 border border-white/10 rounded-2xl px-5 py-3.5 text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:bg-black/30 transition-all shadow-inner" placeholder="Rahul Sharma" />
               </div>
               <div>
                 <label className="block text-sm font-semibold text-slate-200 mb-2">Email Address</label>
-                <input type="email" className="w-full bg-black/20 border border-white/10 rounded-2xl px-5 py-3.5 text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:bg-black/30 transition-all shadow-inner" placeholder="john@example.com" />
+                <input type="email" className="w-full bg-black/20 border border-white/10 rounded-2xl px-5 py-3.5 text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:bg-black/30 transition-all shadow-inner" placeholder="rahul@example.in" />
               </div>
               <button type="button" className="w-full bg-gradient-to-b from-indigo-500 to-indigo-700 hover:from-indigo-400 hover:to-indigo-600 text-white font-bold py-4 rounded-2xl transition-all shadow-[0_8px_20px_rgba(99,102,241,0.4),inset_0_1px_0_rgba(255,255,255,0.3)] flex items-center justify-center gap-2 mt-8">
                 <Mail className="w-5 h-5 drop-shadow-sm" /> Send Message
@@ -273,15 +253,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="py-12 bg-slate-950 text-slate-500 border-t border-white/10 text-sm text-center">
-        <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
-          <div className="flex items-center gap-2 text-slate-300">
-            <span className="font-bold text-lg">Lumina</span>
-          </div>
-          <p>© {new Date().getFullYear()} Lumina Estate. All rights reserved.</p>
-        </div>
-      </footer>
     </div>
   );
 }

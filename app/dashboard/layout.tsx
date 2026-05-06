@@ -1,6 +1,7 @@
 import { ReactNode } from 'react';
-import { Home, Building, Users, Settings, LogOut, Bell, Search } from 'lucide-react';
+import { Home, LayoutDashboard, Building, Users, Settings, Bell, Search } from 'lucide-react';
 import Link from 'next/link';
+import Image from 'next/image';
 
 export default function DashboardLayout({ children }: { children: ReactNode }) {
   return (
@@ -14,13 +15,19 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
       {/* Sidebar */}
       <aside className="w-64 border-r border-white/10 bg-white/5 backdrop-blur-md flex-col p-6 hidden md:flex relative z-10">
         <div className="flex items-center gap-2 mb-10">
-          <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center text-white font-bold text-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_0_15px_rgba(168,85,247,0.5)]">L</div>
-          <span className="text-xl font-bold tracking-tight text-white drop-shadow-sm">Lumina</span>
+          <div className="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center text-white font-bold text-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_0_15px_rgba(168,85,247,0.5)] overflow-hidden relative">
+            <Image src="https://i.ibb.co/pBGTqHnc/file-00000000429871fa92436cd7eab38f9c.png" alt="Logo" fill className="object-cover" />
+          </div>
+          <span className="text-xl font-bold tracking-tight text-white drop-shadow-sm">Lumina Estate</span>
         </div>
         
         <nav className="flex-1 space-y-1">
+          <Link href="/" className="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-white/5 rounded-xl transition-all cursor-pointer">
+            <Home className="w-5 h-5 flex-shrink-0" />
+            Home
+          </Link>
           <Link href="/dashboard" className="flex items-center gap-3 px-4 py-3 bg-white/10 border border-white/10 rounded-xl text-white font-semibold transition-all shadow-[0_4px_15px_rgba(0,0,0,0.2),inset_0_1px_0_rgba(255,255,255,0.1)]">
-            <Home className="w-5 h-5 flex-shrink-0 drop-shadow-sm" />
+            <LayoutDashboard className="w-5 h-5 flex-shrink-0 drop-shadow-sm" />
             Dashboard
           </Link>
           <Link href="/dashboard/properties" className="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-white/5 rounded-xl transition-all cursor-pointer">
@@ -64,7 +71,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
                 <span className="absolute top-0 right-0 w-2 h-2 bg-emerald-500 rounded-full border border-slate-950 shadow-[0_0_8px_rgba(16,185,129,0.8)]"></span>
               </button>
               <div className="w-10 h-10 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-full border border-white/20 shadow-[0_4px_10px_rgba(99,102,241,0.4)] flex items-center justify-center font-bold text-white">
-                JD
+                RS
               </div>
             </div>
           </div>

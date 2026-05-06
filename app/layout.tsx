@@ -15,6 +15,9 @@ const spaceGrotesk = Space_Grotesk({
 export const metadata: Metadata = {
   title: 'Lumina Estate | Real Estate SaaS',
   description: 'Ultra-fast real estate listing and property management platform.',
+  icons: {
+    icon: 'https://i.ibb.co/pBGTqHnc/file-00000000429871fa92436cd7eab38f9c.png',
+  },
 };
 
 export default function RootLayout({children}: {children: React.ReactNode}) {
