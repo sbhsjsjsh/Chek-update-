@@ -56,42 +56,43 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-white">
       {/* Navigation */}
-      <nav className="fixed w-full z-50 bg-white/80 backdrop-blur-md border-b border-slate-100">
+      <nav className="fixed w-full z-50 bg-slate-950/60 backdrop-blur-2xl border-b border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.1)]">
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center">
-              <span className="text-white font-bold text-xl">L</span>
+            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_0_15px_rgba(168,85,247,0.5)]">
+              <span className="text-white font-bold text-xl drop-shadow-md">L</span>
             </div>
-            <span className="font-bold text-xl tracking-tight text-slate-800">Lumina</span>
+            <span className="font-bold text-xl tracking-tight text-white drop-shadow-sm">Lumina</span>
           </div>
-          <div className="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-500">
-            <a href="#properties" className="hover:text-slate-800 transition-colors">Properties</a>
-            <a href="#services" className="hover:text-slate-800 transition-colors">Services</a>
-            <a href="#contact" className="hover:text-slate-800 transition-colors">Contact</a>
+          <div className="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-300">
+            <a href="#properties" className="hover:text-white transition-colors">Properties</a>
+            <a href="#services" className="hover:text-white transition-colors">Services</a>
+            <a href="#contact" className="hover:text-white transition-colors">Contact</a>
           </div>
-          <a href="/dashboard" className="bg-slate-900 hover:bg-slate-800 text-white px-5 py-2.5 rounded-full text-sm font-semibold transition-colors">
+          <a href="/dashboard" className="bg-white/10 backdrop-blur-md border border-white/20 hover:bg-white/20 text-white px-6 py-2.5 rounded-full text-sm font-semibold transition-all shadow-[0_4px_15px_rgba(0,0,0,0.2)]">
             Sign In
           </a>
         </div>
       </nav>
 
       {/* Hero Section */}
-      <section className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+      <section className="relative pt-32 pb-20 lg:pt-48 lg:pb-40 overflow-hidden bg-slate-950">
         <div className="absolute inset-0 z-0">
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[500px] opacity-30 bg-gradient-to-r from-blue-100 to-indigo-100 blur-3xl rounded-full mix-blend-multiply" />
+          <div className="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 opacity-40 blur-[120px] mix-blend-screen" />
+          <div className="absolute bottom-[-10%] right-[-10%] w-[60vw] h-[60vw] rounded-full bg-gradient-to-tl from-cyan-400 via-blue-500 to-indigo-600 opacity-40 blur-[140px] mix-blend-screen" />
         </div>
         <div className="max-w-7xl mx-auto px-6 relative z-10 text-center">
-          <h1 className="text-5xl lg:text-7xl font-bold tracking-tight text-slate-900 max-w-4xl mx-auto leading-tight">
-            The modern operating system for <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-indigo-400">real estate.</span>
+          <h1 className="text-5xl lg:text-7xl font-bold tracking-tight text-white max-w-4xl mx-auto leading-tight drop-shadow-2xl">
+            The modern operating system for <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-indigo-300 to-purple-300 drop-shadow-[0_0_15px_rgba(167,139,250,0.4)]">real estate.</span>
           </h1>
-          <p className="mt-6 text-lg lg:text-xl text-slate-500 max-w-2xl mx-auto leading-relaxed">
+          <p className="mt-6 text-lg lg:text-xl text-slate-300 max-w-2xl mx-auto leading-relaxed drop-shadow-md">
             Manage listings, close deals, and grow your agency with an ultra-fast, perfectly designed platform built for the modern realtor.
           </p>
           <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <button className="w-full sm:w-auto px-8 py-4 bg-slate-900 hover:bg-slate-800 text-white rounded-full font-semibold transition-all flex items-center justify-center gap-2">
-              Start Free Trial <ArrowRight className="w-4 h-4" />
+            <button className="w-full sm:w-auto px-8 py-4 bg-gradient-to-b from-indigo-500 to-indigo-700 hover:from-indigo-400 hover:to-indigo-600 text-white rounded-full font-semibold transition-all shadow-[0_10px_40px_rgba(99,102,241,0.6),inset_0_1px_0_rgba(255,255,255,0.4)] flex items-center justify-center gap-2">
+              Start Free Trial <ArrowRight className="w-4 h-4 text-indigo-100" />
             </button>
-            <button className="w-full sm:w-auto px-8 py-4 bg-white border border-slate-200 hover:border-slate-300 text-slate-900 rounded-full font-semibold transition-all shadow-sm shadow-slate-100/50">
+            <button className="w-full sm:w-auto px-8 py-4 bg-white/5 backdrop-blur-xl border border-white/10 hover:bg-white/10 text-white rounded-full font-semibold transition-all shadow-[0_8px_30px_rgba(0,0,0,0.2)]">
               View Demo
             </button>
           </div>
@@ -99,43 +100,47 @@ export default function Home() {
       </section>
 
       {/* Properties Section */}
-      <section id="properties" className="py-24 bg-slate-50 border-t border-slate-100">
-        <div className="max-w-7xl mx-auto px-6">
+      <section id="properties" className="py-24 bg-slate-900 relative">
+        <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+        <div className="max-w-7xl mx-auto px-6 relative z-10">
           <div className="flex flex-col md:flex-row items-baseline justify-between mb-12">
             <div>
-              <h2 className="text-3xl font-bold tracking-tight text-slate-900">Featured Properties</h2>
-              <p className="mt-2 text-slate-500">Discover hand-picked premium real estate</p>
+              <h2 className="text-3xl font-bold tracking-tight text-white drop-shadow-md">Featured Properties</h2>
+              <p className="mt-2 text-slate-400">Discover hand-picked premium real estate</p>
             </div>
-            <a href="#" className="mt-4 md:mt-0 text-indigo-600 hover:text-indigo-700 font-semibold flex items-center gap-1">
+            <a href="#" className="mt-4 md:mt-0 text-cyan-400 hover:text-cyan-300 font-semibold flex items-center gap-1 drop-shadow-[0_0_8px_rgba(34,211,238,0.4)]">
               View all listings <ArrowRight className="w-4 h-4" />
             </a>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {PROPERTIES.map((property) => (
-              <div key={property.id} className="group bg-white rounded-3xl overflow-hidden shadow-sm shadow-slate-100 hover:shadow-xl hover:shadow-slate-200/50 transition-all duration-300 border border-slate-100">
-                <div className="relative h-64 overflow-hidden">
-                  <Image
-                    src={property.image}
-                    alt={property.title}
-                    fill
-                    referrerPolicy="no-referrer"
-                    className="object-cover group-hover:scale-105 transition-transform duration-700"
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    priority={property.id === 1}
-                  />
-                  <div className="absolute top-4 right-4 bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-full text-xs font-bold text-slate-900 shadow-sm">
+              <div key={property.id} className="group relative bg-white/5 backdrop-blur-2xl rounded-3xl overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.3)] hover:shadow-[0_20px_40px_rgba(99,102,241,0.2)] transition-all duration-500 border border-white/10 hover:border-white/20">
+                <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/0 to-purple-500/0 group-hover:from-indigo-500/10 group-hover:to-purple-500/10 transition-all duration-500" />
+                <div className="relative h-64 overflow-hidden p-2">
+                  <div className="w-full h-full relative rounded-2xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.3)]">
+                    <Image
+                      src={property.image}
+                      alt={property.title}
+                      fill
+                      referrerPolicy="no-referrer"
+                      className="object-cover group-hover:scale-105 transition-transform duration-700"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      priority={property.id === 1}
+                    />
+                  </div>
+                  <div className="absolute top-5 right-5 bg-black/40 backdrop-blur-md px-3 py-1.5 rounded-full text-xs font-bold text-white shadow-[0_4px_10px_rgba(0,0,0,0.3),inset_0_1px_0_rgba(255,255,255,0.2)] border border-white/10">
                     {property.price}
                   </div>
                 </div>
-                <div className="p-6">
-                  <h3 className="text-xl font-bold text-slate-900 mb-2">{property.title}</h3>
-                  <div className="flex items-center text-slate-500 text-sm mb-6">
-                    <MapPin className="w-4 h-4 mr-1.5" />
+                <div className="p-6 relative z-10">
+                  <h3 className="text-xl font-bold text-white mb-2 drop-shadow-sm">{property.title}</h3>
+                  <div className="flex items-center text-slate-300 text-sm mb-6">
+                    <MapPin className="w-4 h-4 mr-1.5 text-indigo-400" />
                     {property.location}
                   </div>
-                  <div className="flex items-center justify-between pt-4 border-t border-slate-100">
-                    <div className="flex items-center gap-4 text-sm text-slate-600 font-medium">
+                  <div className="flex items-center justify-between pt-4 border-t border-white/10">
+                    <div className="flex items-center gap-4 text-sm text-slate-300 font-medium">
                       <div className="flex items-center gap-1.5"><Bed className="w-4 h-4 text-slate-400" /> {property.beds}</div>
                       <div className="flex items-center gap-1.5"><Bath className="w-4 h-4 text-slate-400" /> {property.baths}</div>
                       <div className="flex items-center gap-1.5"><Square className="w-4 h-4 text-slate-400" /> {property.sqft}</div>
@@ -149,20 +154,22 @@ export default function Home() {
       </section>
 
       {/* Services Section */}
-      <section id="services" className="py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <h2 className="text-3xl font-bold tracking-tight text-slate-900">Everything you need to succeed</h2>
-            <p className="mt-4 text-slate-500">Our platform provides end-to-end tools to manage your properties, clients, and team.</p>
+      <section id="services" className="py-24 bg-slate-950 relative">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,_var(--tw-gradient-stops))] from-indigo-900/40 via-slate-950 to-slate-950" />
+        <div className="max-w-7xl mx-auto px-6 relative z-10">
+          <div className="text-center max-w-2xl mx-auto mb-20">
+            <h2 className="text-3xl font-bold tracking-tight text-white drop-shadow-lg">Everything you need to succeed</h2>
+            <p className="mt-4 text-slate-400 drop-shadow-sm">Our platform provides end-to-end tools to manage your properties, clients, and team.</p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
             {SERVICES.map((service, index) => (
-              <div key={index} className="flex flex-col items-center">
-                <div className="w-16 h-16 bg-indigo-50 text-indigo-600 rounded-3xl flex items-center justify-center mb-6">
-                  <service.icon className="w-8 h-8" />
+              <div key={index} className="flex flex-col items-center bg-white/5 backdrop-blur-xl p-8 rounded-[2.5rem] border border-white/10 shadow-[0_8px_30px_rgba(0,0,0,0.3)] hover:-translate-y-2 transition-transform duration-500 relative overflow-hidden group">
+                <div className="absolute inset-0 bg-gradient-to-b from-white/[0.08] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <div className="w-20 h-20 bg-gradient-to-br from-indigo-500/20 to-purple-500/20 border border-indigo-500/30 text-indigo-300 rounded-[2rem] shadow-[inset_0_2px_15px_rgba(99,102,241,0.3),0_0_20px_rgba(99,102,241,0.2)] flex items-center justify-center mb-8 relative z-10">
+                  <service.icon className="w-10 h-10 drop-shadow-[0_0_10px_rgba(165,180,252,0.6)]" />
                 </div>
-                <h3 className="text-xl font-bold text-slate-900 mb-3">{service.title}</h3>
-                <p className="text-slate-500 leading-relaxed max-w-sm">{service.description}</p>
+                <h3 className="text-xl font-bold text-white mb-4 relative z-10">{service.title}</h3>
+                <p className="text-slate-400 leading-relaxed max-w-sm relative z-10">{service.description}</p>
               </div>
             ))}
           </div>
@@ -170,23 +177,26 @@ export default function Home() {
       </section>
 
       {/* Contact Section */}
-      <section id="contact" className="py-24 bg-slate-900 text-white relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-indigo-400 via-transparent to-transparent" />
+      <section id="contact" className="py-32 bg-slate-900 text-white relative overflow-hidden">
+        <div className="absolute inset-0 opacity-40 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-indigo-600/30 via-slate-900 to-slate-900" />
+        <div className="absolute -top-40 -left-40 w-96 h-96 bg-cyan-500/20 rounded-full blur-[100px] mix-blend-screen" />
+        <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-purple-500/20 rounded-full blur-[100px] mix-blend-screen" />
+        
         <div className="max-w-4xl mx-auto px-6 relative z-10 text-center">
-          <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-6">Ready to transform your real estate business?</h2>
-          <p className="text-slate-400 text-lg mb-10 max-w-2xl mx-auto">Get in touch with our team to schedule a custom demo and see how Lumina can accelerate your growth.</p>
-          <form className="bg-white/5 border border-white/10 p-8 rounded-3xl max-w-md mx-auto backdrop-blur-md">
-            <div className="space-y-4 text-left">
+          <h2 className="text-4xl md:text-6xl font-bold tracking-tight mb-6 drop-shadow-2xl">Ready to transform your real estate business?</h2>
+          <p className="text-slate-300 text-lg md:text-xl mb-12 max-w-2xl mx-auto drop-shadow-md">Get in touch with our team to schedule a custom demo and see how Lumina can accelerate your growth.</p>
+          <form className="bg-white/10 border border-white/20 p-8 md:p-10 rounded-[2.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.2)] max-w-md mx-auto backdrop-blur-2xl">
+            <div className="space-y-5 text-left">
               <div>
-                <label className="block text-sm font-semibold text-slate-300 mb-1.5">Full Name</label>
-                <input type="text" className="w-full bg-white/5 border border-white/10 rounded-2xl px-4 py-3 text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all" placeholder="John Doe" />
+                <label className="block text-sm font-semibold text-slate-200 mb-2">Full Name</label>
+                <input type="text" className="w-full bg-black/20 border border-white/10 rounded-2xl px-5 py-3.5 text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:bg-black/30 transition-all shadow-inner" placeholder="John Doe" />
               </div>
               <div>
-                <label className="block text-sm font-semibold text-slate-300 mb-1.5">Email Address</label>
-                <input type="email" className="w-full bg-white/5 border border-white/10 rounded-2xl px-4 py-3 text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all" placeholder="john@example.com" />
+                <label className="block text-sm font-semibold text-slate-200 mb-2">Email Address</label>
+                <input type="email" className="w-full bg-black/20 border border-white/10 rounded-2xl px-5 py-3.5 text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:bg-black/30 transition-all shadow-inner" placeholder="john@example.com" />
               </div>
-              <button type="button" className="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-3.5 rounded-2xl transition-all shadow-lg flex items-center justify-center gap-2 mt-6">
-                <Mail className="w-4 h-4" /> Send Message
+              <button type="button" className="w-full bg-gradient-to-b from-indigo-500 to-indigo-700 hover:from-indigo-400 hover:to-indigo-600 text-white font-bold py-4 rounded-2xl transition-all shadow-[0_8px_20px_rgba(99,102,241,0.4),inset_0_1px_0_rgba(255,255,255,0.3)] flex items-center justify-center gap-2 mt-8">
+                <Mail className="w-5 h-5 drop-shadow-sm" /> Send Message
               </button>
             </div>
           </form>
